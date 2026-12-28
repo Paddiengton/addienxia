@@ -51,7 +51,7 @@ const $=id=>document.getElementById(id);
 m.forEach((t,i)=>{const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-pressed","false");
 b.onclick=()=>{[...$("nums").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("msg").textContent=t;$("after").hidden=false};$("nums").append(b)});
 const KEY="xiaaNotes",tones=["#b9b4e8","#b7c6f2","#a9d4f0","#a8e0df","#bce6c4","#e2eea8","#ffe58a","#ffd09a","#ffb8a8","#ffadc9"];
-const URL_="https://script.google.com/macros/s/AKfycbzyUwK8KVHKiXsIfDZ3Qm6yXNfKNNAPkFJFcmKUQJgVkF9Mf-271Q8xvdPYjHR5dfX5/exec";
+const URL_="https://script.google.com/macros/s/AKfycbxz48sqWJLtQABH4771u_Hct_Ci86Z1c5jZJcL5NEXf6TgoB6F5JdULl0glS61W4k22/exec";
 let notes=[],code="";
 try{code=localStorage.getItem("xiaaCode")||""}catch(e){}
 async function api(data){const r=await fetch(URL_,{method:"POST",body:JSON.stringify({...data,code})});const j=await r.json();if(!j.ok)throw Error(j.error);notes=j.notes;draw()}
